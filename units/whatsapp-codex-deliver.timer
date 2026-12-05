@@ -1,0 +1,8 @@
+[Unit]
+Description=Periodically run WhatsApp Codex deliver
+[Timer]
+OnStartupSec=15s
+OnUnitInactiveSec=15s
+AccuracySec=1s
+[Install]
+WantedBy=timers.target

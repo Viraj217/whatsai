@@ -1,0 +1,29 @@
+# Local dependencies and Python tooling
+/.venv/
+/.tools/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+build/
+dist/
+*.egg-info/
+
+# Private linked-device state, exports and credentials
+.env
+.env.*
+!.env.example
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.sqlite*-wal
+*.sqlite*-shm
+*.log
+*.sock
+/.wacli/
+/whatsapp/
+/media/
+/state/
+/reports/
+*.pdf

@@ -1,0 +1,11 @@
+[Unit]
+Description=WhatsApp linked-device sync for Codex
+ConditionPathExists=%h/.local/state/whatsapp-codex/paired
+[Service]
+UMask=0077
+WorkingDirectory=%h/Projects/whatsapp-codex
+ExecStart=%h/Projects/whatsapp-codex/.tools/wacli --store %h/.local/state/whatsapp-codex/whatsapp sync --follow --download-media=false --presence-mode quiet
+Restart=always
+RestartSec=15
+[Install]
+WantedBy=default.target

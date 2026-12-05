@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd -- "$(dirname -- "$0")"
+umask 077
+state="$HOME/.local/state/whatsapp-codex"
+mkdir -p -- "$state/whatsapp"
+if systemctl --user is-active --quiet whatsapp-codex-sync; then
+  echo "Sync is active. Check pairing with the sync_status tool."
+  exit 0
+fi
+.tools/wacli --store "$state/whatsapp" auth --download-media=false
+.tools/wacli --store "$state/whatsapp" --json auth status | python -c 'import json,sys; sys.exit(0 if json.load(sys.stdin)["data"]["authenticated"] else 1)'
+touch "$state/paired"
+systemctl --user start whatsapp-codex-sync.service whatsapp-codex-watch.timer whatsapp-codex-deliver.timer

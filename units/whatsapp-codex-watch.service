@@ -1,0 +1,9 @@
+[Unit]
+Description=WhatsApp Codex watch worker
+ConditionPathExists=%h/.local/state/whatsapp-codex/paired
+[Service]
+Type=oneshot
+UMask=0077
+Environment=PATH=%h/.local/share/mise/command-wrappers/bin:%h/.local/bin:/usr/local/bin:/usr/bin
+WorkingDirectory=%h/Projects/whatsapp-codex
+ExecStart=%h/Projects/whatsapp-codex/.venv/bin/python watcher.py watch
